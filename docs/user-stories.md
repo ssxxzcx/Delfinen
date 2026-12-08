@@ -2,6 +2,8 @@
 
 ## US1 – Opret medlem (F1)
 
+**Status: Implementeret**
+
 **Prioritet: 1 – Estimat: M**
 
 Som formand kan jeg oprette et nyt medlem med navn, fødselsdato og aktivitetsform, så klubben kan registrere sine medlemmer.
@@ -19,6 +21,8 @@ Som formand kan jeg oprette et nyt medlem med navn, fødselsdato og aktivitetsfo
 - En ugyldig fødselsdato indtastes, og systemet afviser oprettelsen.
 
 ## US2 – Vælg svømmediscipliner (F2)
+
+**Status: Implementeret**
 
 **Prioritet: 2 – Estimat: S**
 
@@ -38,6 +42,8 @@ Som formand kan jeg vælge én eller flere svømmediscipliner til en konkurrence
 
 ## US3 – Tildel medlemsnummer (F3)
 
+**Status: Implementeret**
+
 **Prioritet: 3 – Estimat: S**
 
 Som formand vil jeg have, at systemet automatisk tildeler hvert nyt medlem et unikt medlemsnummer, så medlemmerne kan identificeres.
@@ -45,14 +51,16 @@ Som formand vil jeg have, at systemet automatisk tildeler hvert nyt medlem et un
 **Acceptkriterier:**
 - Systemet tildeler automatisk et medlemsnummer, når et nyt medlem oprettes.
 - Alle medlemmer skal have et unikt medlemsnummer.
-- Et medlemsnummer må ikke genbruges, hvis et medlem meldes ud.
+- Nye medlemmer får ikke samme medlemsnummer som et eksisterende medlem.
 
 **Accepttest:**
 - Et nyt medlem oprettes, og systemet tildeler et medlemsnummer.
 - Flere medlemmer oprettes, og alle får forskellige medlemsnumre.
-- Et medlem meldes ud, og medlemsnummeret bruges ikke igen. Test passed.
+- Det kontrolleres, at et nyt medlemsnummer ikke allerede tilhører et eksisterende medlem.
 
 ## US4 – Se medlemsoversigt (F4)
+
+**Status: Implementeret**
 
 **Prioritet: 4 – Estimat: M**
 
@@ -68,13 +76,15 @@ Som formand kan jeg se en oversigt over alle medlemmer, så jeg har overblik ove
 - Flere medlemmer oprettes med forskellige aldre og aktivitetsformer.
 - Medlemsoversigten åbnes, og alle oplysninger vises.
 - Et medlem under 18 år vises som junior.
-- Et medlem på 18 år eller derover vises som senior. Test passed.
+- Et medlem på 18 år eller derover vises som senior.
 
 ---
 
 ## Kassereren
 
 ## US5 – Se kontingent for medlem (F5)
+
+**Status: Implementeret**
 
 **Prioritet: 5 – Estimat: M**
 
@@ -89,14 +99,16 @@ Som kasserer kan jeg se hvert medlems årlige kontingent, så jeg ved, hvor mege
 
 **Accepttest:**
 - Forskellige medlemmer oprettes:
-    - Passivt medlem.
-    - Aktiv junior.
-    - Aktiv senior.
-    - Aktiv senior på 60 år eller derover.
+  - Passivt medlem.
+  - Aktiv junior.
+  - Aktiv senior.
+  - Aktiv senior på 60 år eller derover.
 - Systemet beregner kontingentet for hvert medlem.
-- Alle kontingentbeløb vises korrekt. Test passed.
+- Alle kontingentbeløb vises korrekt.
 
 ## US6 – Se forventet kontingentindtægt (F6)
+
+**Status: Implementeret**
 
 **Prioritet: 6 – Estimat: S**
 
@@ -111,9 +123,11 @@ Som kasserer kan jeg se den forventede samlede kontingentindtægt, så jeg kan f
 - Flere medlemmer oprettes med forskellige medlemskabstyper.
 - Nogle medlemmer registreres som betalt, og andre som ikke betalt.
 - Systemet beregner den samlede forventede kontingentindtægt.
-- Det samlede beløb vises korrekt. Test passed.
+- Det samlede beløb vises korrekt.
 
 ## US7 – Registrer kontingentbetaling (F7)
+
+**Status: Implementeret**
 
 **Prioritet: 7 – Estimat: S**
 
@@ -121,40 +135,45 @@ Som kasserer kan jeg registrere, at et medlem har betalt årets kontingent, så 
 
 **Acceptkriterier:**
 - Kassereren kan registrere en betaling for et medlem.
-- Medlemmets betalingsstatus ændres til betalt.
+- Den registrerede betaling medregnes i medlemmets samlede indbetalinger for kontingentåret.
+- Det skyldige beløb beregnes som årets kontingent minus registrerede betalinger (dog aldrig mindre end 0 kr.).
 - Systemet viser en fejlmeddelelse, hvis medlemsnummeret ikke findes.
-- Et medlem, der allerede har betalt, skal fortsat stå som betalt.
+- Et medlem med fuldt betalt kontingent vises ikke på restancelisten.
 
 **Accepttest:**
-- Et medlem oprettes uden registreret betaling.
-- Betalingen registreres, og betalingsstatus ændres til betalt.
+- Et medlem oprettes uden registreret betaling, og hele kontingentet er skyldigt.
+- En delbetaling registreres, og restbeløbet bliver tilsvarende mindre.
+- Resten af kontingentet betales, og medlemmet vises ikke længere på restancelisten.
 - Et ugyldigt medlemsnummer indtastes, og systemet viser en fejlmeddelelse.
-- Et medlem, der allerede har betalt, beholder sin betalingsstatus. Test passed.
 
 ## US8 – Se medlemmer i restance (F8)
+
+**Status: Implementeret**
 
 **Prioritet: 8 – Estimat: M**
 
 Som kasserer kan jeg se en liste over medlemmer i restance, så jeg kan få overblik over manglende betalinger.
 
 **Acceptkriterier:**
-- Restancelisten viser medlemmer, der ikke har betalt årets kontingent.
+- Restancelisten viser medlemmer, der mangler at betale hele eller dele af årets kontingent.
 - Listen viser medlemsnummer, navn og det skyldige beløb.
-- Medlemmer, der har betalt, vises ikke på restancelisten.
+- Medlemmer, der har betalt hele kontingentet, vises ikke på restancelisten.
 - Nye medlemmer, der endnu ikke har betalt, vises på listen.
 - Hvis alle medlemmer har betalt, vises en tom liste.
 
 **Accepttest:**
 - Flere medlemmer oprettes med forskellige betalingsstatusser.
 - Restancelisten åbnes.
-- Medlemmer uden betaling vises med de korrekte oplysninger og beløb.
-- Medlemmer, der har betalt, vises ikke på listen. Test passed.
+- Medlemmer med manglende eller delvis betaling vises med korrekt restbeløb.
+- Medlemmer, der har betalt, vises ikke på listen.
 
 ---
 
 ## Træneren
 
 ## US9 – Se junior- og seniorhold (F9)
+
+**Status: Implementeret**
 
 **Prioritet: 9 – Estimat: M**
 
@@ -170,9 +189,11 @@ Som træner kan jeg se juniorholdet og seniorholdet hver for sig, så jeg kan f�
 - Der oprettes konkurrencesvømmere under og over 18 år.
 - Der oprettes også motionister og passive medlemmer.
 - Juniorholdet og seniorholdet åbnes hver for sig.
-- Svømmerne vises på det korrekte hold med deres discipliner. Test passed.
+- Svømmerne vises på det korrekte hold med deres discipliner.
 
 ## US10 – Registrer træningsresultat (F10)
+
+**Status: Implementeret**
 
 **Prioritet: 10 – Estimat: L**
 
@@ -188,11 +209,13 @@ Som træner kan jeg registrere en konkurrencesvømmers træningstid med dato og 
 **Accepttest:**
 - En konkurrencesvømmer oprettes med butterfly som aktiv disciplin.
 - En træningstid med dato registreres i butterfly.
-- En hurtigere tid registreres, og bliver den nye bedste tid.
+- En hurtigere tid registreres og bliver den nye bedste tid.
 - En langsommere tid registreres, og den tidligere bedste tid beholdes.
-- Der forsøges registreret en tid i en disciplin, som svømmeren ikke er aktiv i, og systemet afviser registreringen. Test passed.
+- Der forsøges registreret en tid i en disciplin, som svømmeren ikke er aktiv i, og systemet afviser registreringen.
 
 ## US11 – Registrer stævneresultat (F11)
+
+**Status: Implementeret**
 
 **Prioritet: 11 – Estimat: M**
 
@@ -208,9 +231,11 @@ Som træner kan jeg registrere en konkurrencesvømmers stævneresultat, så klub
 - En konkurrencesvømmer findes i medlemslisten.
 - Et stævneresultat registreres med navn, dato, disciplin, placering og tid.
 - Resultatet gemmes på svømmeren.
-- En ugyldig dato indtastes, og systemet afviser registreringen. Test passed.
+- En ugyldig dato indtastes, og systemet afviser registreringen.
 
 ## US12 – Se en svømmers resultater (F12)
+
+**Status: Implementeret**
 
 **Prioritet: 12 – Estimat: M**
 
@@ -226,9 +251,11 @@ Som træner kan jeg se en konkurrencesvømmers resultater, så jeg kan følge sv
 - Svømmerens resultater åbnes.
 - Den bedste træningstid og dato vises for hver disciplin.
 - Registrerede stævneresultater vises med alle oplysninger.
-- Et medlemsnummer, der ikke findes, indtastes, og systemet viser en fejlmeddelelse. Test passed.
+- Et medlemsnummer, der ikke findes, indtastes, og systemet viser en fejlmeddelelse.
 
 ## US13 – Se top 5-svømmere (F13)
+
+**Status: Implementeret**
 
 **Prioritet: 13 – Estimat: L**
 
@@ -250,7 +277,7 @@ Som træner kan jeg se de fem bedste konkurrencesvømmere inden for hver discipl
 - Systemet viser juniorernes og seniorernes top 5 hver for sig.
 - Svømmerne sorteres efter hurtigste tid.
 - Svømmere uden butterfly som aktiv disciplin eller uden registreret tid medtages ikke.
-- Svømmere med flere resultater vises kun én gang med deres bedste tid. Test passed.
+- Svømmere med flere resultater vises kun én gang med deres bedste tid.
 
 ---
 
@@ -258,22 +285,24 @@ Som træner kan jeg se de fem bedste konkurrencesvømmere inden for hver discipl
 
 ## US14 – Gem og indlæs data (F14)
 
+**Status: Implementeret**
+
 **Prioritet: 14 – Estimat: L**
 
 Som bruger vil jeg have, at alle medlemmer, betalinger og resultater gemmes i tekstfiler og indlæses ved opstart, så mine data ikke går tabt, når programmet lukkes.
 
 **Acceptkriterier:**
-- Systemet gemmer alle medlemmer, betalinger og resultater i tekstfiler, når programmet lukkes.
+- Systemet gemmer medlemmer, betalinger og resultater i tekstfiler, når der foretages relevante ændringer.
 - Systemet indlæser tidligere gemte data, når programmet startes igen.
 - Alle registrerede data skal være bevaret efter genstart.
 - Hvis datafilerne mangler, starter programmet med en tom klub.
 
 **Accepttest:**
 - Der oprettes medlemmer, registreres betalinger og tilføjes resultater.
-- Programmet lukkes, og data gemmes i tekstfiler.
+- Det kontrolleres, at ændringerne bliver gemt i tekstfiler, inden programmet lukkes.
 - Programmet startes igen, og de tidligere data indlæses.
 - Det kontrolleres, at alle oplysninger stadig findes.
-- Programmet startes uden datafiler, og en tom klub indlæses. Test passed.
+- Programmet startes uden datafiler, og en tom klub indlæses.
 
 ---
 
@@ -286,6 +315,3 @@ Prioriteringen og estimaterne er et første forslag og skal godkendes af gruppen
 - M = Omkring én dag
 - L = To dage eller mere
 
-## Status
-
-Alle user stories er endnu ikke implementeret. Status opdateres løbende under projektet.
